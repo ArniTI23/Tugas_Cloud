@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Projects</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+  />
+</head>
+<body>
+  <nav>
+    <div class="logo">Portfolio</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="project.html" class="active">Project</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <h2 class="section-title">Projects</h2>
+
+  <div class="project-container">
+    <div class="project-card">
+      <img src="assets/JelajahMamasa.png" alt="E-Commerce Website">
+      <div class="project-info">
+        <h3>Jelajah Mamasa</h3>
+        <p>Website destinasi wisata Mamasa yang menyajikan informasi budaya, kuliner khas, dan pesona alam pegunungan.</p>
+        <div class="project-links">
+          <a href="#" class="detail-btn" data-modal="modal1">Detail</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <img src="assets/MamasaWecra.png" alt="Portfolio Template">
+      <div class="project-info">
+        <h3>Mamasa Wecra</h3>
+        <p>Mamasa Wecra adalah e-commerce yang menjual kain tenun khas Mamasa dengan sentuhan modern.</p>
+        <div class="project-links">
+          <a href="#" class="detail-btn" data-modal="modal2">Detail</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close-icon">&times;</span>
+      <img src="assets/JelajahMamasa.png" alt="Project 1">
+      <h3>Jelajah Mamasa</h3>
+      <p>
+        Jelajah Mamasa adalah platform digital yang menyajikan destinasi wisata alam dan budaya khas Mamasa.
+        Didesain responsif untuk berbagai perangkat dengan tampilan modern dan ringan.
+      </p>
+      <button class="back-btn">Kembali</button>
+    </div>
+  </div>
+
+  <div id="modal2" class="modal">
+    <div class="modal-content">
+      <span class="close-icon">&times;</span>
+      <img src="assets/MamasaWecra.png" alt="Project 2">
+      <h3>Mamasa Wecra</h3>
+      <p>
+        Mamasa Wecra adalah platform e-commerce yang berfokus pada penjualan kain tenun khas Mamasa.
+        Dibangun menggunakan Laravel sebagai framework utama.
+      </p>
+      <button class="back-btn">Kembali</button>
+    </div>
+  </div>
+
+  <script>
+    const detailButtons = document.querySelectorAll('.detail-btn');
+    const modals = document.querySelectorAll('.modal');
+    const closeIcons = document.querySelectorAll('.close-icon');
+    const backBtns = document.querySelectorAll('.back-btn');
+
+    detailButtons.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const modalId = btn.getAttribute('data-modal');
+        document.getElementById(modalId).style.display = 'block';
+      });
+    });
+
+    closeIcons.forEach(icon => {
+      icon.addEventListener('click', () => {
+        icon.closest('.modal').style.display = 'none';
+      });
+    });
+
+    backBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.modal').style.display = 'none';
+      });
+    });
+
+    window.addEventListener('click', e => {
+      modals.forEach(modal => {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
