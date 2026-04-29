@@ -52,7 +52,7 @@ nav ul li a.active {
 }
 
 .hero-text {
-    max-width: 500px;
+    max-width: 650px;
 }
 
 .hero-text h1 {
@@ -112,6 +112,7 @@ nav ul li a.active {
     font-size: 20px;
     transition: 0.3s;
     box-shadow: 0 0 10px #00ffd5;
+    text-decoration: none;
 }
 
 .socials a:hover {
@@ -129,7 +130,7 @@ nav ul li a.active {
 }
 
 .about-section .title {
-    font-size: 40px;
+    font-size: 45px;
     margin-bottom: 40px;
     color: #00ffd5;
     text-shadow: 0 0 10px #00ffd5;
@@ -150,7 +151,7 @@ nav ul li a.active {
 }
 
 .about-text {
-    max-width: 600px;
+    max-width: 650px;
     text-align: left;
 }
 
